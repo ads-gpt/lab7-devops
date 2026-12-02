@@ -15,6 +15,10 @@ A small Node.js task service (`lab7-cicd`) is built, tested, packaged as a Docke
 
 `.gitlab-ci.yml` is the same pipeline written for GitLab CI/CD, for use when the repository is pushed to GitLab.
 
+- Repository: https://github.com/ads-gpt/lab7-devops
+- Production site (GitHub Pages): https://ads-gpt.github.io/lab7-devops/
+- Container image: `ghcr.io/ads-gpt/lab7-devops`
+
 ## Application
 
 | Endpoint | Purpose |

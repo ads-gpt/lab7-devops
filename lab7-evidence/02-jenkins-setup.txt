@@ -1,14 +1,14 @@
-﻿Lab 7 | 2026-12-02 20:36:36 +05:30
+﻿Lab 7 | 2026-12-02 22:37:11 +05:30
 PS> docker compose -f jenkins\docker-compose.yml ps
 NAME           IMAGE                 STATUS         PORTS
-lab7-jenkins   lab7-jenkins:latest   Up 7 minutes   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+lab7-jenkins   lab7-jenkins:latest   Up 8 minutes   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
 PS> docker exec lab7-jenkins sh -c "java -version 2>&1 | head -1; node -v; npm -v; docker --version"
 openjdk version "21.0.13.1" 2026-11-17 LTS
 v24.23.0
 11.21.3
 Docker version 29.10.1, build c48360f
-PS> curl.exe -s "http://localhost:8080/api/json?tree=jobs[name,color]"
-{"_class":"hudson.model.Hudson","jobs":[{"_class":"org.jenkinsci.plugins.workflow.job.WorkflowJob","name":"lab7-cicd","color":"blue"}]}
+PS> curl.exe -s "http://localhost:8080/job/lab7-cicd/api/json?tree=description"
+{"_class":"org.jenkinsci.plugins.workflow.job.WorkflowJob","description":"Checkout, install, lint, test, build, Docker image, staging deploy and smoke test, production deploy with rollback. Source: https://github.com/ads-gpt/lab7-devops.git"}
 PS> curl.exe -sI http://localhost:8080/ | Select-String X-Jenkins:
 X-Jenkins: 2.580.3
 PS> docker exec lab7-jenkins cat /var/jenkins_home/casc/jenkins.yaml | Select-Object -First 14
